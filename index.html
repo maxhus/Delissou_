@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delissou — Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+</head>
+<body class="mode-vitrine">
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <img class="brand-mark" src="logo.png" alt="Logo Delissou">
+    <span class="brand-name">Delissou</span>
+  </a>
+
+  <div class="switcher" role="tablist" aria-label="Choisir la vue">
+    <button data-mode="vitrine" class="active" role="tab" aria-selected="true">🍰 Vitrine</button>
+    <button data-mode="coulisses" role="tab" aria-selected="false">📋 Coulisses</button>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:8px;">
+    <a class="admin-link" href="admin/login.php" title="Espace admin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span class="admin-link-label">Admin</span>
+    </a>
+    <a class="wa-btn" href="https://wa.me/2250749123456" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.18l-.31-.18-3.02.79.81-2.94-.2-.32A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.6c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+      Commander
+    </a>
+  </div>
+</header>
+
+<div class="modal-overlay" id="gateOverlay">
+  <div class="modal-box">
+    <h3>Espace interne</h3>
+    <p>Cette section contient le plan d'affaires de Delissou. Entrez le mot de passe pour continuer.</p>
+    <form id="gateForm">
+      <input type="password" id="gatePassword" placeholder="Mot de passe" autocomplete="off">
+      <p class="modal-error" id="gateError">Mot de passe incorrect.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="gateCancel">Annuler</button>
+        <button type="submit" class="btn-modal-confirm">Déverrouiller</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ======================= VITRINE ======================= -->
+<div class="vit-section">
+
+<section class="hero">
+  <span class="ring r1"></span>
+  <span class="ring r2"></span>
+  <img class="hero-mark" src="logo.png" alt="Logo Delissou">
+  <div class="kicker">Frais · Gourmand · Irrésistible</div>
+  <h1>DELISSOU</h1>
+  <p class="tagline">La douceur façon pays ♥</p>
+  <div class="hero-actions">
+    <a class="btn btn-light" href="#menu">Voir le menu</a>
+    <a class="btn btn-outline" href="https://wa.me/2250749123456" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    <a class="btn btn-outline" href="commander.php">Commander en ligne</a>
+  </div>
+</section>
+
+<section class="bestseller" id="bestsellerBox">
+  <!-- rempli dynamiquement par script.js depuis l'API -->
+</section>
+
+<section id="menu">
+  <div class="eyebrow">Nos packs</div>
+  <h2 class="section-title">Composez votre plaisir</h2>
+  <p class="section-sub">Des formules pensées pour partager, à commander à l'avance ou le jour même.</p>
+  <div class="grid cols-4" id="packsGrid">
+    <!-- rempli dynamiquement par script.js depuis l'API -->
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">À l'unité &amp; occasions</div>
+  <h2 class="section-title">Envie d'un petit quelque chose ?</h2>
+  <div class="grid cols-2" id="uniteAnniversaireGrid">
+    <!-- rempli dynamiquement par script.js depuis l'API -->
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Boissons</div>
+  <h2 class="section-title">Pour accompagner</h2>
+  <div class="grid cols-3" id="boissonsGrid">
+    <!-- rempli dynamiquement par script.js depuis l'API -->
+  </div>
+</section>
+
+<section id="commander">
+  <div class="eyebrow">Commander</div>
+  <h2 class="section-title">Passer une commande</h2>
+  <p class="section-sub">Choisissez vos produits dans le menu puis indiquez vos précisions de livraison.</p>
+  <form class="order-form" id="orderForm">
+    <div class="order-row">
+      <div class="field">
+        <label for="ordNom">Votre nom</label>
+        <input type="text" id="ordNom" name="nom" required placeholder="Ex : Awa Koné">
+      </div>
+      <div class="field">
+        <label for="ordTel">Téléphone</label>
+        <input type="tel" id="ordTel" name="telephone" required placeholder="Ex : 07 00 00 00 00">
+      </div>
+    </div>
+
+    <div id="orderProducts" class="order-products">
+      <div class="field">
+        <label>Produits</label>
+        <p class="field-note">Sélectionnez la quantité pour chaque produit que vous souhaitez commander.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ordDetails">Informations complémentaires</label>
+      <textarea id="ordDetails" name="details" rows="3" placeholder="Ex : adresse, heure de livraison, parfum souhaité..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-order">Envoyer la commande</button>
+    <p class="order-confirm" id="orderConfirm" aria-live="polite"></p>
+  </form>
+</section>
+
+<div class="strip">
+  <div class="strip-item">
+    <svg class="ic" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="#E5266E" stroke-width="2"/><path d="M11 16l4 4 8-8" fill="none" stroke="#E5266E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Fait maison</b><span>Ingrédients frais &amp; de qualité</span>
+  </div>
+  <div class="strip-item">
+    <svg class="ic" viewBox="0 0 32 32"><path d="M16 5c-6 5-9 9-9 13a9 9 0 0018 0c0-4-3-8-9-13z" fill="none" stroke="#E5266E" stroke-width="2"/></svg>
+    <b>Produits frais</b><span>Un goût authentique</span>
+  </div>
+  <div class="strip-item">
+    <svg class="ic" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="#E5266E" stroke-width="2"/><path d="M16 8v8l6 4" fill="none" stroke="#E5266E" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <b>Livraison rapide</b><span>Cocody et environs</span>
+  </div>
+  <div class="strip-item">
+    <svg class="ic" viewBox="0 0 32 32"><path d="M16 4l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="none" stroke="#E5266E" stroke-width="2" stroke-linejoin="round"/></svg>
+    <b>Qualité &amp; saveur</b><span>Garanties à chaque commande</span>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <h5>Delissou</h5>
+    <p>Cocody — Riviera / Angré / 2 Plateaux, Côte d'Ivoire</p>
+    <p class="foot-tagline">La douceur qui fait plaisir à chaque bouchée ♥</p>
+  </div>
+  <div>
+    <h5>Commander</h5>
+    <a href="https://wa.me/2250749123456" target="_blank" rel="noopener">07 49 123 456 · WhatsApp</a>
+    <p>Disponible tous les jours, 7h–20h</p>
+  </div>
+  <div>
+    <h5>Navigation</h5>
+    <a href="#menu">Le menu</a>
+    <a href="#top">Retour en haut</a>
+  </div>
+</footer>
+
+</div>
+<!-- ======================= /VITRINE ======================= -->
+
+
+<!-- ======================= COULISSES ======================= -->
+<div class="cl-section">
+
+<section class="cl-hero">
+  <div class="eyebrow">Espace interne — Delissou HQ</div>
+  <h1>Le plan derrière la vitrine</h1>
+  <p>Objectifs, coûts, stocks et suivi des ventes réunis au même endroit pour piloter la micro‑entreprise, semaine après semaine.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Feuille de route</div>
+  <h2 class="section-title">Où on en est, où on va</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="horizon">0 – 6 MOIS</div>
+      <p>Atteindre une production stable, 1 employé, et 20 commandes par semaine.</p>
+    </div>
+    <div class="tl-item">
+      <div class="horizon">6 – 12 MOIS</div>
+      <p>Posséder un mini point de vente ou un kiosque.</p>
+    </div>
+    <div class="tl-item">
+      <div class="horizon">ANNÉE 2</div>
+      <p>Développer la marque et diversifier l'offre (glaces, viennoiseries...).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Lancement</div>
+  <h2 class="section-title">Produits à lancer en premier</h2>
+  <p class="section-sub">Forte demande, marge élevée, préparation simple — ne pas dépasser 5 produits au départ.</p>
+  <table class="data">
+    <thead><tr><th>Produit</th><th>Justification</th></tr></thead>
+    <tbody>
+      <tr><td>Gâteaux d'anniversaire (petits formats, 3 500–8 000 CFA)</td><td>Forte demande, commande planifiée</td></tr>
+      <tr><td>Beignets améliorés (4 variétés)</td><td>Consommation quotidienne</td></tr>
+      <tr><td>Crêpes (sucrées + chocolat)</td><td>Rapide, bon prix</td></tr>
+      <tr><td>Donuts (2 goûts au début)</td><td>Tendance, prix élevé</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="eyebrow">Investissements</div>
+  <h2 class="section-title">Matériel à prévoir</h2>
+  <p class="section-sub">Ne pas tout acheter d'un coup — privilégier l'occasion en bon état pour les premiers achats.</p>
+  <table class="data">
+    <thead><tr><th>Matériel</th><th>Prix moyen (CFA)</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Four</td><td class="num">40 000 – 120 000</td><td>Obligatoire</td></tr>
+      <tr><td>Poêle</td><td class="num">7 000 – 16 000</td><td>Obligatoire</td></tr>
+      <tr><td>Moules</td><td class="num">7 000</td><td>Indispensable</td></tr>
+      <tr><td>Fouet + bols</td><td class="num">5 000 – 10 000</td><td>Basique</td></tr>
+      <tr><td>Outils secondaires (sel, bicarbonate, raclette...)</td><td class="num">1 000 – 5 000</td><td>Indispensable</td></tr>
+      <tr><td>Gaufrier</td><td class="num">15 000</td><td>À ajouter plus tard</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="eyebrow">Calcul de marge</div>
+  <h2 class="section-title">Combien rapporte une tournée de gâteaux</h2>
+  <p class="section-sub">Basé sur les coûts d'ingrédients relevés (œufs, sucre, huile, lait, farine...). Déplacez le curseur pour estimer une tournée.</p>
+  <div class="calc">
+    <div class="calc-controls">
+      <span style="font-weight:700;font-size:.85rem;">Nombre de tours</span>
+      <input type="range" id="toursRange" min="1" max="12" step="1" value="4">
+      <span class="tours-val" id="toursVal">4 tours</span>
+    </div>
+    <div class="calc-results">
+      <div class="calc-box"><div class="lbl">Gâteaux produits</div><div class="val" id="resGateaux">50</div></div>
+      <div class="calc-box"><div class="lbl">Dépense estimée</div><div class="val" id="resDepense">6 600 CFA</div></div>
+      <div class="calc-box"><div class="lbl">Gain net estimé</div><div class="val" id="resGains">2 000 CFA</div></div>
+    </div>
+    <p class="calc-note" id="extrasNote">+ extras possibles au-delà de 4 tours selon la vente du jour.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Suivi</div>
+  <h2 class="section-title">Ventes de la semaine</h2>
+  <p class="section-sub">Entrez le total du jour (en CFA). Sauvegardé automatiquement sur cet appareil.</p>
+  <div class="week">
+    <div class="week-grid" id="weekGrid">
+      <div class="day-box"><label>Lun</label><input type="number" inputmode="numeric" data-day="lundi" placeholder="0"></div>
+      <div class="day-box"><label>Mar</label><input type="number" inputmode="numeric" data-day="mardi" placeholder="0"></div>
+      <div class="day-box"><label>Mer</label><input type="number" inputmode="numeric" data-day="mercredi" placeholder="0"></div>
+      <div class="day-box"><label>Jeu</label><input type="number" inputmode="numeric" data-day="jeudi" placeholder="0"></div>
+      <div class="day-box"><label>Ven</label><input type="number" inputmode="numeric" data-day="vendredi" placeholder="0"></div>
+      <div class="day-box"><label>Sam</label><input type="number" inputmode="numeric" data-day="samedi" placeholder="0"></div>
+      <div class="day-box"><label>Dim</label><input type="number" inputmode="numeric" data-day="dimanche" placeholder="0"></div>
+    </div>
+    <div class="week-total">
+      <span>Total de la semaine</span>
+      <span class="val" id="weekTotal">0 CFA</span>
+    </div>
+    <p class="save-note" id="saveNote">Vos chiffres restent privés à vous, sur cet appareil.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Marketing</div>
+  <h2 class="section-title">Stratégie de lancement</h2>
+  <ul class="checklist">
+    <li><input type="checkbox"><span>Page Instagram + Facebook</span></li>
+    <li><input type="checkbox"><span>Pack de lancement : « 3 beignets = 500 CFA »</span></li>
+    <li><input type="checkbox"><span>Partenariat avec écoles, salons de coiffure, maquis</span></li>
+    <li><input type="checkbox"><span>Photos professionnelles + logo (fait ✓)</span></li>
+    <li><input type="checkbox"><span>Dégustations gratuites au lancement</span></li>
+    <li><input type="checkbox"><span>Système de fidélité (carte 6 achats = 1 gratuit)</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Organisation</div>
+  <h2 class="section-title">Ressources humaines — à revoir</h2>
+  <div class="note-card">
+    <p style="margin:0 0 8px;"><b>Prochaines étapes notées :</b></p>
+    <p style="margin:0;">Trouver une personne pour encadrer le développement de l'activité, s'accorder avec elle sur les procédures et la répartition des revenus, lancer la publicité pour la première clientèle, puis chercher une personne qui préparera et livrera les gâteaux sous cette supervision.</p>
+  </div>
+</section>
+
+<div class="cl-footer">Delissou HQ — usage interne</div>
+
+</div>
+<!-- ======================= /COULISSES ======================= -->
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
